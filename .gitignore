@@ -73,3 +73,23 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+
+# React Native debug
+react-native-debugger
+.expo/
+
+# Logs
+*.log
+
+# VSCode
+.vscode/
+
+# Mac system files
+.DS_Store

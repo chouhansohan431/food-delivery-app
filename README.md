@@ -1,97 +1,147 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# FoodAtHome - React Native Food Delivery App
 
-# Getting Started
+Production-ready React Native (CLI) application built with TypeScript, Clean Architecture principles, Redux Toolkit, and React Navigation.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Tech Stack
 
-## Step 1: Start Metro
+- React Native CLI (`0.84.0`)
+- TypeScript
+- Redux Toolkit + React Redux
+- React Navigation (`native-stack` + `bottom-tabs`)
+- React Native Safe Area Context
+- React Native Screens
+- React Native Gesture Handler
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Features
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+1. Authentication Flow (Dummy)
+- Login screen with validation
+- Signup screen with validation
+- Redux async auth actions
+- Stack reset behavior after auth state changes
 
-```sh
-# Using npm
+2. Home
+- Dummy location selector (3 locations)
+- Product search
+- Category filter chips (Milk, Fruits, Vegetables, Bakery)
+- Banner slider
+- Product listing using optimized `FlatList` and memoized cards
+
+3. Product Details
+- Product image, description, unit, rating, price
+- Quantity selector
+- Add to cart
+
+4. Cart
+- Added item list
+- Increase/decrease quantity
+- Remove item
+- Total calculation
+- Proceed to checkout
+
+5. Checkout
+- Dummy saved addresses
+- Payment method selection (COD / UPI)
+- Place order action
+
+6. Orders
+- Past order list
+- Order status (`Delivered` / `Processing`)
+
+7. Profile
+- User info
+- Saved addresses
+- Logout
+
+## Performance Notes
+
+- `FlatList` virtualization options used on product grid
+- `React.memo` used for reusable and row/list components
+- `useMemo` and `useCallback` used to avoid unnecessary recalculations/rerenders
+- Centralized selectors for derived product/cart data
+
+## Project Structure
+
+```txt
+src/
+├── assets/
+├── components/
+│   ├── cart/
+│   ├── common/
+│   └── home/
+├── screens/
+│   ├── auth/
+│   ├── cart/
+│   ├── home/
+│   ├── orders/
+│   └── profile/
+├── navigation/
+├── redux/
+│   ├── slices/
+│   ├── hooks.ts
+│   └── store.ts
+├── hooks/
+├── services/
+├── utils/
+├── constants/
+├── types/
+└── data/
+```
+
+## Clean Architecture Decisions
+
+- **Presentation Layer**: `screens/`, `components/`, and `navigation/`.
+- **State/Application Layer**: `redux/` slices own app state and business transitions.
+- **Data Layer**: `data/` contains dummy static data sources; `services/` wraps domain operations (`authService`, `orderService`).
+- **Shared Core**: `types/`, `constants/`, `utils/`, and `hooks/` provide reusable abstractions.
+
+This separation keeps modules replaceable (e.g., dummy data can be swapped with API repositories later without rewriting screens).
+
+## Dummy Data Included
+
+- 22 products
+- 4 categories
+- 3 locations
+- 5 users
+- 3 initial orders
+
+## Setup
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. iOS pods:
+```bash
+cd ios && pod install && cd ..
+```
+
+3. Start Metro:
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+4. Run app:
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# or
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Important Notes
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- No backend required.
+- Authentication, checkout, and order placement are mocked with local static data/state.
+- To integrate backend later, replace service implementations in `src/services` and add async data fetch slices.
 
-## Step 3: Modify your app
+## Screenshots
 
-Now that you have successfully run the app, let's make changes!
+Add screenshots here:
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- `docs/screens/login.png`
+- `docs/screens/home.png`
+- `docs/screens/cart.png`
+- `docs/screens/checkout.png`
+- `docs/screens/orders.png`
+- `docs/screens/profile.png`
